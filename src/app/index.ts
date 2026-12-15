@@ -1,4 +1,6 @@
 import Commands from "#commands";
+import Components from "#components";
+import Modals from "#modals";
 import factory from "#app/init.ts";
 
 const Discord = factory
@@ -9,6 +11,6 @@ const Discord = factory
 			APPLICATION_ID: env?.DISCORD_APP_ID,
 		}),
 	})
-	.loader(Object.values(Commands));
+	.loader([...Object.values(Commands), ...Object.values(Modals), ...Object.values(Components)]);
 
 export default Discord;

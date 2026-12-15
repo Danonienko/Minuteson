@@ -133,7 +133,7 @@ describe("registerCommands", () => {
 
 		expect(ok).toBe(true);
 		const output = infoOutput();
-		expect(output).toContain(`Registering 1 command to guild ${DISCORD_APP_TEST_GUILD_ID}`);
+		expect(output).toContain(`Registering 2 commands to guild ${DISCORD_APP_TEST_GUILD_ID}`);
 		expect(output).toContain(
 			`✅ Registered 2 commands to guild ${DISCORD_APP_TEST_GUILD_ID} for app ${DISCORD_APP_ID}:`
 		);
@@ -203,6 +203,7 @@ describe("registerCommands", () => {
 		expect(new Headers(init.headers).get("Authorization")).toBe("Bot test-token");
 		expect(JSON.parse(init.body)).toEqual([
 			expect.objectContaining({ name: "ping", description: "Replies with pong!" }),
+			expect.objectContaining({ name: "recommendation", description: "Manage the Recommendation system" }),
 		]);
 	});
 });
@@ -332,5 +333,10 @@ describe("formatReport", () => {
 		const report = formatReport(resolveOptions([], env), []);
 		expect(report).toContain("(none)");
 		expect(report).toContain(`replaced the app's commands in guild ${DISCORD_APP_TEST_GUILD_ID}`);
+	});
+
+	it("counts a single command in the singular", () => {
+		const report = formatReport(resolveOptions([], env), [{ name: "ping" }]);
+		expect(report).toMatch(/^✅ Registered 1 command to guild /);
 	});
 });
