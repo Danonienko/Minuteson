@@ -6,7 +6,7 @@
 		"dev": "cf dev",
 		"build": "cf build",
 		"deploy": "cf deploy",
-		"register": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/register-commands.ts",
+		"register": "node --env-file-if-exists=.env scripts/register-commands.ts",
 		"check": "cf workers types && vp check",
 		"format": "vp fmt",
 		"test": "vp test",

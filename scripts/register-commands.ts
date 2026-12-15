@@ -6,7 +6,7 @@
  *   npm run register -- --global # every guild (can take up to an hour)
  *
  * Needs DISCORD_APP_TOKEN in the environment; `npm run register` loads it from
- * `.env` / `.env.local`. The app ID and test guild ID come from
+ * `.env`. The app ID and test guild ID come from
  * `discord.config.ts`, and can be overridden with DISCORD_APP_ID and
  * DISCORD_APP_TEST_GUILD_ID.
  */
