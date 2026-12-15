@@ -1,5 +1,5 @@
-import Commands from "./commands/index.ts";
-import factory from "./init.ts";
+import Commands from "#commands";
+import factory from "#app/init.ts";
 
 const Discord = factory
 	.discord({

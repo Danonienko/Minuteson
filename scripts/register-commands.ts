@@ -13,8 +13,8 @@
 import { parseArgs } from "node:util";
 import { commandOptionType, commandType, inspectResponse, register, type TypedResponse } from "discord-hono";
 import { DISCORD_APP_ID, DISCORD_APP_TEST_GUILD_ID } from "../discord.config.ts";
-import Commands from "../src/app/commands/index.ts";
-import factory from "../src/app/init.ts";
+import Commands from "#commands";
+import factory from "#app/init.ts";
 
 /** The subset of discord-hono's `register` this script uses, so tests can mock it. */
 export type RegisterFn = (

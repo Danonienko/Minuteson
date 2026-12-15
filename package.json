@@ -2,6 +2,15 @@
 	"name": "minuteson",
 	"private": true,
 	"type": "module",
+	"imports": {
+		"#commands": "./src/app/commands/index.ts",
+		"#commands/*": "./src/app/commands/*",
+		"#modals": "./src/app/modals/index.ts",
+		"#modals/*": "./src/app/modals/*",
+		"#components": "./src/app/components/index.ts",
+		"#components/*": "./src/app/components/*",
+		"#app/*": "./src/app/*"
+	},
 	"scripts": {
 		"dev": "cf dev",
 		"build": "cf build",

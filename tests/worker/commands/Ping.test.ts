@@ -1,8 +1,8 @@
 import { InteractionResponseType } from "discord-api-types/v10";
 import { testCommandRequestBodyJson } from "discord-hono";
 import { describe, expect, it } from "vite-plus/test";
-import Commands from "../../../src/app/commands/index.ts";
-import Ping from "../../../src/app/commands/Ping.ts";
+import Commands from "#commands";
+import Ping from "#commands/Ping.ts";
 import { sendInteraction } from "../interactions.ts";
 
 describe("/ping", () => {
