@@ -25,6 +25,9 @@ export function discordAppFor(mode: string | undefined): DiscordApp {
 			return DISCORD_APPS.production;
 		case "development":
 			return DISCORD_APPS.development;
+		// Vitest evaluates cloudflare.config.ts with mode "test".
+		case "test":
+			return DISCORD_APPS.development;
 		case undefined:
 			return DISCORD_APPS.development;
 
