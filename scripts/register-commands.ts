@@ -22,7 +22,7 @@ export type RegisterFn = (
 	applicationId: string,
 	token: string,
 	guildId: string | undefined,
-	options: { silent: boolean },
+	options: { silent: boolean }
 ) => Promise<Response | TypedResponse<unknown>>;
 
 export interface RegisterOptions {
@@ -82,7 +82,7 @@ export interface CommandSummary {
 }
 
 const optionTypeNames: Record<number, string> = Object.fromEntries(
-	Object.entries(commandOptionType).map(([name, value]) => [value, name]),
+	Object.entries(commandOptionType).map(([name, value]) => [value, name])
 );
 
 const commandKinds: Record<number, string> = {
@@ -147,10 +147,10 @@ export function formatReport(options: RegisterOptions, commands: CommandSummary[
 export async function registerCommands(
 	options: RegisterOptions,
 	commands = getCommands(),
-	registerFn: RegisterFn = register,
+	registerFn: RegisterFn = register
 ): Promise<boolean> {
 	console.info(
-		`Registering ${plural(commands.length, "command")} ${describeTarget(options)} for app ${options.applicationId}…`,
+		`Registering ${plural(commands.length, "command")} ${describeTarget(options)} for app ${options.applicationId}…`
 	);
 	// silent: this script prints its own, more detailed report instead of discord-hono's.
 	const res = await registerFn(commands, options.applicationId, options.token, options.guildId, {
@@ -175,7 +175,7 @@ export async function registerCommands(
 export async function main(
 	argv: string[] = process.argv.slice(2),
 	env: ProcessEnv = process.env,
-	registerFn: RegisterFn = register,
+	registerFn: RegisterFn = register
 ): Promise<number> {
 	try {
 		const options = resolveOptions(argv, env);

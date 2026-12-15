@@ -70,7 +70,7 @@ export async function callWorker(request: Request, workerEnv?: TestEnv): Promise
 	const response = await Worker.fetch!(
 		request as Request<unknown, IncomingRequestCfProperties>,
 		(workerEnv ?? (await getTestEnv())) as Env,
-		ctx,
+		ctx
 	);
 	await waitOnExecutionContext(ctx);
 	return response;

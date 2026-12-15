@@ -3,7 +3,7 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
 	plugins: [cloudflare()],
-	fmt: { useTabs: true, printWidth: 120, singleQuote: false, semi: true },
+	fmt: { useTabs: true, printWidth: 120, singleQuote: false, semi: true, trailingComma: "es5" },
 	lint: {
 		options: { typeAware: true, typeCheck: true },
 		rules: {

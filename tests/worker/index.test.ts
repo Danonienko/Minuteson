@@ -70,7 +70,7 @@ describe("Worker interactions", () => {
 
 	it("throws for a command it has no handler for", async () => {
 		await expect(
-			sendInteraction({ type: InteractionType.ApplicationCommand, data: { name: "no-such-command", type: 1 } }),
+			sendInteraction({ type: InteractionType.ApplicationCommand, data: { name: "no-such-command", type: 1 } })
 		).rejects.toThrow();
 	});
 

@@ -127,7 +127,7 @@ describe("registerCommands", () => {
 			Response.json([
 				{ id: "111", type: 1, name: "ping", description: "Replies with pong!" },
 				{ id: "222", type: 3, name: "Quote", description: "" },
-			]),
+			])
 		);
 		const ok = await registerCommands(resolveOptions([], env), getCommands(), registerFn);
 
@@ -135,7 +135,7 @@ describe("registerCommands", () => {
 		const output = infoOutput();
 		expect(output).toContain(`Registering 1 command to guild ${DISCORD_APP_TEST_GUILD_ID}`);
 		expect(output).toContain(
-			`✅ Registered 2 commands to guild ${DISCORD_APP_TEST_GUILD_ID} for app ${DISCORD_APP_ID}:`,
+			`✅ Registered 2 commands to guild ${DISCORD_APP_TEST_GUILD_ID} for app ${DISCORD_APP_ID}:`
 		);
 		expect(output).toContain("/ping (slash command, id 111)");
 		expect(output).toContain('"Quote" (message context menu, id 222)');
@@ -160,7 +160,7 @@ describe("registerCommands", () => {
 
 	it("reports the status and Discord's error body when it rejects the commands", async () => {
 		const registerFn = vi.fn<RegisterFn>(async () =>
-			Response.json({ message: "401: Unauthorized", code: 0 }, { status: 401 }),
+			Response.json({ message: "401: Unauthorized", code: 0 }, { status: 401 })
 		);
 		const ok = await registerCommands(resolveOptions([], env), getCommands(), registerFn);
 
@@ -187,7 +187,7 @@ describe("registerCommands", () => {
 	it("sends the commands to Discord's guild commands endpoint", async () => {
 		// discord-hono calls fetch(url: string, init: RequestInit) with a JSON string body.
 		const fetchMock = vi.fn(
-			async (_url: string, _init: RequestInit & { body: string }) => new Response("[]", { status: 200 }),
+			async (_url: string, _init: RequestInit & { body: string }) => new Response("[]", { status: 200 })
 		);
 		vi.stubGlobal("fetch", fetchMock);
 
@@ -197,7 +197,7 @@ describe("registerCommands", () => {
 		expect(fetchMock).toHaveBeenCalledOnce();
 		const [url, init] = fetchMock.mock.calls[0]!;
 		expect(url).toBe(
-			`https://discord.com/api/v10/applications/${DISCORD_APP_ID}/guilds/${DISCORD_APP_TEST_GUILD_ID}/commands`,
+			`https://discord.com/api/v10/applications/${DISCORD_APP_ID}/guilds/${DISCORD_APP_TEST_GUILD_ID}/commands`
 		);
 		expect(init.method).toBe("PUT");
 		expect(new Headers(init.headers).get("Authorization")).toBe("Bot test-token");
@@ -235,7 +235,7 @@ describe("main", () => {
 
 	it("reads arguments, environment and fetch from the process by default", async () => {
 		const fetchMock = vi.fn(
-			async (_url: string, _init: RequestInit & { body: string }) => new Response("[]", { status: 200 }),
+			async (_url: string, _init: RequestInit & { body: string }) => new Response("[]", { status: 200 })
 		);
 		vi.stubGlobal("fetch", fetchMock);
 		vi.stubEnv("DISCORD_APP_TOKEN", "process-token");
@@ -263,7 +263,7 @@ describe("CLI", () => {
 			env: { ...process.env, DISCORD_APP_TOKEN: "" },
 		}).then(
 			() => ({ code: 0, stderr: "" }),
-			(error: { code: number; stderr: string }) => error,
+			(error: { code: number; stderr: string }) => error
 		);
 
 		expect(result.code).toBe(1);
@@ -277,7 +277,7 @@ describe("formatOptions", () => {
 			formatOptions([
 				{ type: 6, name: "member", description: "Who", required: true },
 				{ type: 3, name: "reason", description: "Why" },
-			]),
+			])
 		).toEqual(["      <member> (User, required) — Who", "      [reason] (String) — Why"]);
 	});
 
@@ -301,7 +301,7 @@ describe("formatOptions", () => {
 						},
 					],
 				},
-			]),
+			])
 		).toEqual([
 			"      config (subcommand group) — Settings",
 			"        set (subcommand) — Change one",
