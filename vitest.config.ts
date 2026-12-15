@@ -7,7 +7,7 @@ export default defineConfig({
 			// Istanbul, not V8: workerd doesn't support native V8 coverage.
 			// Keep this package's version equal to the vitest version Vite+ bundles.
 			provider: "istanbul",
-			include: ["src/**/*.ts", "script/**/*.ts"],
+			include: ["src/**/*.ts", "scripts/**/*.ts"],
 			reporter: ["text", "html", "lcov"],
 			reportsDirectory: "coverage",
 		},
@@ -17,7 +17,7 @@ export default defineConfig({
 				plugins: [cloudflareTest({ config: true })],
 				test: {
 					name: "worker",
-					include: ["test/worker/**/*.test.ts"],
+					include: ["tests/worker/**/*.test.ts"],
 					deps: {
 						optimizer: {
 							// discord-api-types is CommonJS with extensionless require()s that workerd
@@ -29,10 +29,10 @@ export default defineConfig({
 				},
 			},
 			{
-				// Node scripts in script/: runs in plain Node.
+				// Node scripts in scripts/: runs in plain Node.
 				test: {
 					name: "node",
-					include: ["test/node/**/*.test.ts"],
+					include: ["tests/node/**/*.test.ts"],
 					environment: "node",
 				},
 			},

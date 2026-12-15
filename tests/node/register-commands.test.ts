@@ -12,7 +12,7 @@ import {
 	type RegisterFn,
 	registerCommands,
 	resolveOptions,
-} from "../../script/register-commands.ts";
+} from "../../scripts/register-commands.ts";
 
 const env = { DISCORD_APP_TOKEN: "test-token" };
 
@@ -75,7 +75,7 @@ describe("resolveOptions", () => {
 				...(await importOriginal<typeof import("../../discord.config.ts")>()),
 				DISCORD_APP_TEST_GUILD_ID: "",
 			}));
-			return import("../../script/register-commands.ts");
+			return import("../../scripts/register-commands.ts");
 		};
 
 		it("throws unless the environment sets one", async () => {
@@ -256,7 +256,7 @@ describe("main", () => {
 describe("CLI", () => {
 	// Runs the script the way `npm run register` does, but without a token, so it
 	// stops before contacting Discord.
-	const script = fileURLToPath(new URL("../../script/register-commands.ts", import.meta.url));
+	const script = fileURLToPath(new URL("../../scripts/register-commands.ts", import.meta.url));
 
 	it("sets a failing exit code and reports the error", async () => {
 		const result = await promisify(execFile)(process.execPath, [script], {

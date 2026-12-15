@@ -1,9 +1,9 @@
 {
-	// Node scripts and their tests (test/node). Kept apart from the root
+	// Node scripts and their tests (tests/node). Kept apart from the root
 	// tsconfig so Node's globals don't mix with the Workers runtime types.
 	"extends": "../tsconfig.json",
 	"compilerOptions": {
 		"types": ["node"]
 	},
-	"include": [".", "../test/node", "../discord.config.ts", "../.cloudflare/types"]
+	"include": [".", "../tests/node", "../discord.config.ts", "../.cloudflare/types"]
 }

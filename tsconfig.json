@@ -12,7 +12,7 @@
 		"verbatimModuleSyntax": true,
 		"skipLibCheck": true
 	},
-	"include": ["src", "test", "cloudflare.config.ts", "discord.config.ts", ".cloudflare/types"],
-	// Node scripts and their tests use script/tsconfig.json.
-	"exclude": ["test/node"]
+	"include": ["src", "tests", "cloudflare.config.ts", "discord.config.ts", ".cloudflare/types"],
+	// Node scripts and their tests use scripts/tsconfig.json.
+	"exclude": ["tests/node"]
 }
