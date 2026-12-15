@@ -1,4 +1,5 @@
-import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { join } from "node:path";
+import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
@@ -14,10 +15,19 @@ export default defineConfig({
 		projects: [
 			{
 				// Worker code: runs inside workerd.
-				plugins: [cloudflareTest({ config: true })],
+				plugins: [
+					cloudflareTest(async () => ({
+						config: true,
+						// Migrations are read here, in Node, and applied inside workerd by the setup file.
+						miniflare: {
+							bindings: { TEST_MIGRATIONS: await readD1Migrations(join(import.meta.dirname, "migrations")) },
+						},
+					})),
+				],
 				test: {
 					name: "worker",
 					include: ["tests/worker/**/*.test.ts"],
+					setupFiles: ["./tests/worker/apply-migrations.ts"],
 					deps: {
 						optimizer: {
 							// discord-api-types is CommonJS with extensionless require()s that workerd

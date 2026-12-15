@@ -12,6 +12,7 @@ export default defineConfig({
 			DISCORD_APP_ID: bindings.text(DISCORD_APP_ID),
 			DISCORD_APP_PUBLIC_KEY: bindings.text(DISCORD_APP_PUBLIC_KEY),
 			DISCORD_APP_TEST_GUILD_ID: bindings.text(DISCORD_APP_TEST_GUILD_ID),
+			DATABASE: bindings.d1({ name: "minuteson", id: "a27716ad-388e-47d1-b341-3d7661fe9c4e" }),
 		},
 	},
 });
