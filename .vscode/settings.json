@@ -1,0 +1,6 @@
+{
+	"js/ts.preferences.importModuleSpecifierEnding": "js",
+	"cSpell.words": ["minuteson"],
+	"sqltools.useNodeRuntime": true,
+	"sqltools.connections": []
+}
