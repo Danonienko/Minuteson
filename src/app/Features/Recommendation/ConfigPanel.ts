@@ -33,16 +33,16 @@ export function renderRecommendationConfig(config: RecommendationConfig) {
 
 export default [
 	factory.component(channelSelect, (c) => {
-		if (!canManageGuild(c.interaction.member?.permissions)) {
-			return c
-				.flags("EPHEMERAL")
-				.res("You need the Manage Server permission to change configuration of Recommendation System");
-		}
-
 		const guildId = c.interaction.guild_id;
 		const [channelId] = c.interaction.data.values;
 		if (!guildId || !channelId) {
 			return c.flags("EPHEMERAL").res("Pick a channel in a server.");
+		}
+
+		if (!canManageGuild(c.interaction.member?.permissions)) {
+			return c
+				.flags("EPHEMERAL")
+				.res("You need the Manage Server permission to change configuration of Recommendation System");
 		}
 
 		const appPermissions = c.interaction.data.resolved.channels[channelId].app_permissions;

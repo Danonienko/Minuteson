@@ -38,7 +38,7 @@ export default factory.modal(
 
 				return await c.followup("Recommendation was sent successfully");
 			} catch (error) {
-				console.error("failed to send the recommendation", error);
+				console.error("Failed to send the recommendation", error);
 
 				return await c.followup("Could not send the recommendation. Please try again.");
 			}
