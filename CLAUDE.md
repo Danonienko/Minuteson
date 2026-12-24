@@ -18,7 +18,7 @@ npm run format      # vp fmt (writes)
 npm test            # vp test, runs once
 
 npx vp check --fix              # auto-fix format and lint
-npx vp test test/foo.test.ts    # one test file
+npx vp test test/signature.test.ts   # one test file
 npx vp test -t "name"           # tests matching a name
 
 npm run register-commands:dev   # register slash commands for the development app
@@ -48,6 +48,10 @@ Both `src/app/index.ts` (`.loader()`) and `scripts/registerCommands.ts` (`factor
 
 **Panels.** A panel file (`ConfigPanel.ts`) exports a render function that returns one container, and default-exports an array of the handlers for the panel's components. The command that opens the panel and the handlers that refresh it both call the render function, wrapping the result in an array: `components: [renderX(...)]`.
 
+**Storage.** A feature's D1 queries live in its `Store.ts`, as functions that take the database as their first argument (`getRecommendationChannel(c.env.DATABASE, guildId)`). Handlers call these instead of writing SQL.
+
+**Shared helpers.** Code that isn't tied to one feature goes in `src/app/lib/`. `permissions.ts` checks the permission strings Discord sends: `member.permissions` for the user, `app_permissions` for the bot. Its helpers count Administrator as having every permission, and return `false` when the string is missing.
+
 **Two Discord apps.** `discord.config.ts` holds the public IDs and keys of the `development` and `production` apps. `cloudflare.config.ts` picks one from the `cf` mode, falling back to development for unknown modes (including Vitest's). The register script picks one from the `MODE` variable instead. It can't import `cloudflare.config.ts`, because plain Node rejects the `cf-worker` import attribute, so config shared with scripts belongs in `discord.config.ts`.
 
 **Bindings.** `cloudflare.config.ts` is the source of truth, and `cf workers types` generates the global `Env` from it into `.cloudflare/types/` (gitignored). Rerun it after changing a binding. The D1 database is `c.env.DATABASE`, with its schema in `migrations/`.
@@ -65,15 +69,16 @@ Both `src/app/index.ts` (`.loader()`) and `scripts/registerCommands.ts` (`factor
 
 ## Testing
 
-There are no tests yet. `vitest.config.ts` runs them inside workerd with the bindings from `cloudflare.config.ts`; call the Worker with `exports.default.fetch(...)` from `cloudflare:workers`, and import test APIs from `vite-plus/test`.
+Tests live in `test/`, mirroring the paths under `src/app/`; `test/signature.test.ts` covers the signature check, including Discord's own PING (not the `/ping` command). Import test APIs from `vite-plus/test`. `vitest.config.ts` runs the tests inside workerd with the bindings from `cloudflare.config.ts`, except for a fake `DISCORD_BOT_TOKEN` and a test-only `DISCORD_APP_PUBLIC_KEY`.
 
 - `discord-api-types` is CommonJS, which workerd can't load directly, so `vitest.config.ts` pre-bundles it through `deps.optimizer.ssr.include`. Add any other dependency that fails with a similar `Module not found: ./gateway/v10` error there.
-- Migrations are not applied to the test database.
-- discord-hono verifies real Ed25519 signatures, so its `testCommandRequestInit` helper (dummy signature) is rejected. `worker-v2` has a working approach using a test-only key pair in `tests/worker/helpers/interactions.ts`.
+- `test/setup.ts` applies `migrations/` to the test database before each test file. Rows persist between tests in the same file, so clear the tables a test uses in `beforeEach`.
+- discord-hono verifies real Ed25519 signatures, so its `testCommandRequestInit` helper (dummy signature) is rejected. Send interactions with `sendInteraction` from `test/helpers/interactions.ts`, which signs them with the test key pair and calls the Worker through `exports.default.fetch(...)`.
+- Call `mockDiscordApi()` from `test/helpers/discordApi.ts` before any interaction that makes the Worker call Discord. It records the requests instead of sending them, and its `followup()` waits for the end of a deferred response. Undo it with `vi.restoreAllMocks()` in `afterEach`.
 
 ## Conventions
 
 - Before writing Discord code by hand, check whether discord-hono provides it (builders, `register`, `createRest`, `webhook`, `retry429`). Its full API is in `node_modules/discord-hono/dist/index.d.mts`.
-- Import Discord types and enums only from `discord-api-types/v10`.
+- Import Discord types, enums and constants only from `discord-api-types/v10`, in tests too. Don't write their values by hand.
 - Make file changes with the editor tools (Edit/Write) so the user sees diffs.
 - Commit only when asked, split into logical chunks.
