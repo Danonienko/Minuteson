@@ -31,6 +31,15 @@ export default factory.modal(
 					flags: MessageFlags.IsComponentsV2,
 					allowed_mentions: { parse: [] },
 				});
+				// The bot lost access to the channel, or the channel was deleted. Trying again won't help.
+				if (response.status === 403 || response.status === 404) {
+					console.error(`Can't post in the recommendation channel: ${response.status}`, await response.text());
+
+					return await c.followup(
+						`I can't post in <#${channelId}>. Ask a server admin to check my permissions there or pick another channel with \`/recommendation config\`.`
+					);
+				}
+
 				if (!response.ok) {
 					throw new Error(`Discord returned
 						${response.status}: ${await response.text()}`);

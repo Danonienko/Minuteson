@@ -78,6 +78,19 @@ describe("recommendation modal", () => {
 		expect(log).toHaveBeenCalledOnce();
 	});
 
+	test.each([403, 404])("points to the config instead of retrying when Discord answers %i", async (status) => {
+		await setRecommendationChannel(env.DATABASE, GUILD, CHANNEL);
+		const discord = mockDiscordApi(() => new Response("refused", { status }));
+		const log = vi.spyOn(console, "error").mockImplementation(() => {});
+
+		await submitModal();
+
+		const followup = await discord.followup();
+		expect(followup).toMatchObject({ content: expect.stringContaining(`I can't post in <#${CHANNEL}>`) });
+		expect(followup).not.toMatchObject({ content: expect.stringContaining("try again") });
+		expect(log).toHaveBeenCalledOnce();
+	});
+
 	test("refuses to run outside a server", async () => {
 		const discord = mockDiscordApi();
 

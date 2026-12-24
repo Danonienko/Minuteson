@@ -91,6 +91,18 @@ describe("/recommendation write", () => {
 			data: { custom_id: "recommendationModal" },
 		});
 	});
+
+	test.each([
+		["no channel is set", inGuild(0n), "/recommendation config"],
+		["it is used outside a server", {}, "server channel"],
+	])("doesn't open the modal when %s", async (_name, context, message) => {
+		const response = await runSubcommand("write", context);
+
+		expect(await response.json()).toEqual({
+			type: InteractionResponseType.ChannelMessageWithSource,
+			data: { flags: MessageFlags.Ephemeral, content: expect.stringContaining(message) },
+		});
+	});
 });
 
 test("answers a subcommand that no longer exists", async () => {

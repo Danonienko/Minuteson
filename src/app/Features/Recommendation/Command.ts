@@ -8,7 +8,22 @@ import { getRecommendationChannel } from "./Store.ts";
 import WriteModal from "./WriteModal.ts";
 
 const subs = [
-	factory.subCommand(makeSubCommand("write", "Write a recommendation"), (c) => c.resModal(WriteModal.modal.clone())),
+	factory.subCommand(makeSubCommand("write", "Write a recommendation"), async (c) => {
+		const guildId = c.interaction.guild_id;
+		if (!guildId) {
+			return c.flags("EPHEMERAL").res("Run the command in a server channel");
+		}
+
+		// Checked before opening the modal, so nobody writes a recommendation that can't be sent.
+		const channelId = await getRecommendationChannel(c.env.DATABASE, guildId);
+		if (!channelId) {
+			return c
+				.flags("EPHEMERAL")
+				.res("Recommendation channel is not set up. Ask a server admin to set it with `/recommendation config`.");
+		}
+
+		return c.resModal(WriteModal.modal.clone());
+	}),
 
 	factory.subCommand(makeSubCommand("config", "Configure the Recommendation System"), async (c) => {
 		const guildId = c.interaction.guild_id;
